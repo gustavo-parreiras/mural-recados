@@ -1,0 +1,43 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>Editar Dados</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="usuarioLogado">
+      <label class="field">
+        <div class="label">Nome</div>
+        <input formControlName="nome" id="nome" [(ngModel)]="usuarioLogado.nome"/>
+        <span *ngIf="getErroNome()" class="erro_texto"><small>{{ getErroNome() }}</small></span>
+      </label>
+
+      <label class="field">
+        <div class="label">Email</div>
+        <input type="email" id="email" formControlName="email" [(ngModel)]="usuarioLogado.email"/>
+        <span *ngIf="getErroEmail()" class="erro_texto"><small>{{ getErroEmail() }}</small></span>
+      </label>
+
+      <label class="field">
+        <div class="label">Senha</div>
+        <input type="password" formControlName="senha" [(ngModel)]="usuarioLogado.senha"/>
+        <span *ngIf="getErroSenha()" class="erro_texto"><small>{{ getErroSenha() }}</small></span>
+      </label>
+
+      <label class="field">
+        <div class="label">Confirme a senha</div>
+        <input type="password" formControlName="confirmaSenha" [(ngModel)]="usuarioLogado.senha"/>
+        <span *ngIf="getErroConfirmaSenha()" class="erro_texto"><small>{{ getErroConfirmaSenha() }}</small></span>
+      </label>
+
+      <label class="field">
+        <div class="label">Telefone (opcional)</div>
+        <input formControlName="telefone" appTelefoneMask [(ngModel)]="usuarioLogado.telefone"/>
+      </label>
+
+      <button class="btn-primary full" type="submit" [disabled]="form.invalid || loading" >
+        {{ loading ? 'Editando...' : 'Salvar Alterações' }}
+      </button>
+      <button class="btn-secundary full" type="submit" (click)="voltar()">Voltar
+      </button>
+
+    </form>
+  </div>
+</div>

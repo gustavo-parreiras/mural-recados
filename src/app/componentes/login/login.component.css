@@ -1,0 +1,131 @@
+.auth-page {
+  display:flex;
+  justify-content:center;
+  padding: 48px 16px;
+}
+
+.auth-card {
+  width: 420px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.04);
+  font-family: 'Prompt', system-ui, -apple-system;
+}
+
+.auth-card h2 {
+  margin: 0 0 14px 0;
+  font-size: 22px;
+  color: #111827;
+}
+
+.field { margin-bottom: 12px; }
+.field .label { font-size: 13px; color: #6b7280; margin-bottom: 6px; display:block; }
+
+input {
+  width:93%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.08);
+  font-size: 14px;
+}
+
+input.invalid { border-color: #f87171; }
+
+.error { color:#b91c1c; font-size:12px; margin-top:6px; }
+
+.btn-primary.full {
+  width:100%;
+  background: #16a34a;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.btn-primary.full:disabled {
+  background: gray;
+  cursor: auto;
+  opacity: 0.6;
+}
+
+
+.btn-google {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top: 12px;
+  width:100%;
+  padding: 10px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,0.08);
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-google img { width:18px; height:18px; }
+
+.divider {
+  text-align:center;
+  margin-top: 10px;
+  color:#6b7280;
+  font-size:13px;
+}
+
+.signup-link {
+  margin-top: 14px;
+  text-align:center;
+  color:#374151;
+}
+
+/* Mensagem de erro destacada */
+.error-login {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  margin: 0 0 1rem 0;
+  border-radius: 8px;
+  border: 1px solid #ff4d4f;               /* borda de alerta */
+  background: linear-gradient(90deg, #fff5f5 0%, #ffecec 100%);
+  color: #7a0b0b;                          /* texto escuro sobre fundo claro */
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(255, 77, 79, 0.08);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  animation: errorFadeIn 180ms ease-out;
+}
+
+/* ícone à esquerda (pode trocar por outro emoji ou remover) */
+.error-login::before {
+  content: '⚠';         /* ou '⛔' / '!' */
+  display: inline-block;
+  font-size: 1.05rem;
+  margin-left: 0.1rem;
+}
+
+/* pequena animação de entrada */
+@keyframes errorFadeIn {
+  from { transform: translateY(-4px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* variação compacta (se quiser usar em linha) */
+.error-login.small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* responsividade: texto menor em telas pequenas */
+@media (max-width: 420px) {
+  .error-login { font-size: 0.9rem; padding: 0.5rem; }
+  .error-login::before { font-size: 1rem; }
+}

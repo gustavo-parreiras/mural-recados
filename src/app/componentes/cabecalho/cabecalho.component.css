@@ -1,0 +1,146 @@
+.cabecalho {
+  margin-bottom: 24px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  background-image: url("/assets/imagens/fundo-cabecalho.png");
+  position: relative;
+}
+
+.titulo {
+  margin-top: 48px;
+  font-family: 'Prompt';
+  font-style: normal;
+  font-size: 48px;
+  text-align: center;
+  color: #000000;
+  font-weight: 400;
+  line-height: 73px;
+}
+
+.login-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 20;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Prompt', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 14px;
+  line-height: 1;
+
+
+  background: brown;
+  color: #ffffff;
+
+  /* leve elevação para destaque */
+  box-shadow: 0 8px 20px rgba(22,163,74,0.12);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+/* ícone dentro do botão */
+.login-icon { font-size: 16px; line-height: 1; }
+
+/* hover / foco */
+.login-btn:hover,
+.login-btn:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(22,163,74,0.18);
+  outline: none;
+}
+
+/* aparência quando ativo (pressionado) */
+.login-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(22,163,74,0.10);
+}
+
+/* versão responsiva — em telas pequenas mostramos só o ícone */
+@media (max-width: 520px) {
+  .login-btn {
+    padding: 8px;
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+  }
+  .login-text { display: none; }
+}
+
+/* opcional: foco acessível mais evidente */
+.login-btn:focus-visible {
+  box-shadow: 0 0 0 4px rgba(22,163,74,0.12);
+  border-radius: 999px;
+}
+
+.cabecalho-usuario {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Prompt', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* nome do usuário */
+.cabecalho-usuario .nome {
+  max-width: 180px;         /* evita quebrar layout se o nome for longo */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* botão de sair */
+.logout-btn {
+  background: brown;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+.logout-btn:hover,
+.logout-btn:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(22,163,74,0.18);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(22,163,74,0.10);
+}
+.editar-btn {
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.logout-btn:hover,
+.logout-btn:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(22,163,74,0.18);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(22,163,74,0.10);
+}

@@ -1,0 +1,237 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  padding: 2rem;
+}
+
+.mural {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+.recado {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  padding: 0.8rem;
+  transition: transform 0.2s;
+  border-top: 3px solid #ddd;
+  border-bottom: 3px solid #ddd;
+}
+
+.recado:hover {
+  transform: translateY(-5px);
+}
+
+.recado h2 {
+  margin-bottom: 0.4rem;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.recado .descricao {
+  margin-bottom: 0.6rem;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  align-items: center;
+}
+
+.autor {
+  margin-left: 10px;
+  color: #333;
+}
+
+.categoria {
+  font-weight: bold;
+}
+
+.recado.evento {
+  border-left: 5px solid #3f51b5;
+}
+.recado.venda {
+  border-left: 5px solid #4caf50;
+}
+.recado.outros {
+  border-left: 5px solid #9e9e9e;
+}
+
+.contato {
+  font-size: 0.8rem;
+  color: #444;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+
+
+.mural-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.mural-actions input,
+.mural-actions select {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.mural-actions input:focus,
+.mural-actions select:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 6px rgba(63, 81, 181, 0.3);
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn.add {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn.filter {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.aviso-login {
+  margin: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fff3cd;
+  color: #856404;
+  font-weight: 500;
+  border: 1px solid #ffeeba;
+}
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.card-actions .btn {
+  padding: 6px 10px;   /* menores que os botões normais */
+  font-size: 12px;
+}
+
+article {
+  position: relative; /* Permite posicionar os botões relativamente ao card */
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.btn.editar,
+.btn.excluir {
+  position: absolute;
+  bottom: 10px; /* distância da base do card */
+  width: 24px;  /* tamanho do botão */
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Distância entre os botões */
+.btn.editar {
+  right: 40px; /* mais à esquerda */
+}
+
+.btn.excluir {
+  right: 10px; /* canto direito */
+}
+
+/* Ajusta o tamanho das imagens dentro do botão */
+.btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.telefone {
+  margin-top: 2px;
+  min-height: 20px;
+}
+
+.modal-fundo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-conteudo {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.modal-conteudo button {
+  margin: 5px;
+  padding: 5px 10px;
+}
+
+.btn.confirmar {
+  background-color: red;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn.cancelar {
+  background-color: gray ;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}

@@ -1,0 +1,37 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <div class="error-login" *ngIf="hasError">{{ mensagemErro }}</div>
+    <h2>Entrar</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <label class="field">
+        <div class="label">Email</div>
+        <input type="email" formControlName="email" placeholder="seu@email..."
+               [class.invalid]="f.email.touched && f.email.invalid" />
+        <div class="error" *ngIf="f.email.touched && f.email.invalid">Email inválido</div>
+      </label>
+
+      <label class="field">
+        <div class="label">Senha</div>
+        <input type="password" formControlName="senha"
+               [class.invalid]="f.senha.touched && f.senha.invalid" />
+        <div class="error" *ngIf="f.senha.touched && f.senha.invalid">Senha é obrigatória</div>
+      </label>
+
+      <button class="btn-primary full" type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Entrando...' : 'Entrar' }}
+      </button>
+
+      <div class="divider">ou</div>
+
+      <button type="button" class="btn-google full" (click)="onGoogle()">
+        <img src="/assets/imagens/google.svg" alt="" /> Entrar com Google
+      </button>
+
+      <div class="signup-link">
+        Não tem cadastro? <a [routerLink]="['/cadastro']">Crie uma conta</a>
+      </div>
+    </form>
+  </div>
+</div>

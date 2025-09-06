@@ -1,0 +1,59 @@
+<main>
+  <div class="mural-actions">
+    <button class="btn add" (click)="showModalCriacao = true">➕ Adicionar Item</button>
+    <input type="text" placeholder="🔍 O que está procurando?" [(ngModel)]="campoBusca" (keyup)="filtrarItemPorTituloOuDescricao(campoBusca)"/>
+    <select class="filter-select" [(ngModel)]="categoriaSelecionada">
+      <option value="">Todas as categorias</option>
+      <option value="Evento">{{ labels[0] }}</option>
+      <option value="Venda">{{ labels[1] }}</option>
+      <option value="Outros">{{ labels[2] }}</option>
+    </select>
+    <button class="btn filter" (click)="aplicarFiltro(categoriaSelecionada)">Filtrar</button>
+  </div>
+  <app-criar-item
+  *ngIf="showModalCriacao && hasUsuarioLogado; else avisoLogin"
+  (created)="criarItem($event)"
+  (closed)="showModalCriacao = false">
+  </app-criar-item>
+  <ng-template #avisoLogin>
+    <div class="aviso-login" *ngIf="showModalCriacao && !hasUsuarioLogado">
+      ⚠️ Para criar um item você precisa estar logado.
+    </div>
+  </ng-template>
+  <section class="mural">
+    <div *ngFor="let item of itensFiltrados">
+      <article class="recado" [ngClass]="{
+        'evento': item.categoria === categoria.EVENTO,
+        'venda': item.categoria === categoria.VENDA,
+        'outros': item.categoria === categoria.OUTROS
+      }">
+        <h2>{{ item.titulo }}</h2>
+        <p class="descricao">{{ item.descricao }}</p>
+        <div class="info">
+          <span class="categoria"> {{
+            item.categoria === categoria.EVENTO ? labels[0] :
+            item.categoria === categoria.VENDA  ? labels[1] :
+                                                  labels[2]
+            }}</span>
+          <span class="autor">por {{ item.autor.nome }}</span>
+        </div>
+        <div class="contato">
+          <span>Email: {{ item.autor.email }}</span>
+          <div class="telefone"><span *ngIf="item.autor.telefone"> Tel: {{ item.autor.telefone }}</span></div>
+        </div>
+        <div *ngIf="validaCriadorItem(item)">
+          <button class="btn editar" (click)="editarItem(item)"><img src="/assets/icones/icone-editar.png" alt="Icone Editar"></button>
+          <button class="btn excluir" (click)="abrirModalExcluir(item)"><img src="/assets/icones/icone-excluir.png" alt="Icone Excluir"></button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <app-editar-item *ngIf="showModalEdicao && hasUsuarioLogado" [itemParaEditar]="itemSelecionado" (closed)="showModalEdicao = false"></app-editar-item>
+  <div class="modal-fundo" *ngIf="showModalExclusao">
+    <div class="modal-conteudo">
+      <p>Tem certeza que deseja excluir este item?</p>
+      <button class="btn confirmar" (click)="confirmarExclusao()">Sim</button>
+      <button class="btn cancelar" (click)="cancelarExclusao()">Não</button>
+    </div>
+  </div>
+</main>

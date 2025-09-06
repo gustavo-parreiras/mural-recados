@@ -1,0 +1,16 @@
+<header class="cabecalho">
+  <h1 class="titulo">Mural de Recados</h1>
+</header>
+<div *ngIf="!hasUsuarioLogado">
+  <button class="login-btn" (click)="showLogin()" aria-haspopup="dialog" aria-controls="login-modal">
+    <span class="login-icon" aria-hidden="true">🔐</span>
+    <span class="login-text">Entrar</span>
+  </button>
+</div>
+
+<div *ngIf="hasUsuarioLogado" class="cabecalho-usuario">
+  <span class="nome">Bem vindo, {{ usuario?.nome }}</span>
+  <button class="logout-btn" (click)="sair()">Sair</button>
+  <button class="editar-btn" (click)="editarRegistro()">Atualizar Cadastro</button>
+</div>
+

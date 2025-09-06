@@ -1,0 +1,82 @@
+{
+  "itens": [
+    {
+      "id": 1,
+      "titulo": "Show de Banda no Centro",
+      "descricao": "Banda local do medeiros se apresentará neste sábado às 20h.",
+      "autor": {
+        "id": 1,
+        "nome": "João Silva",
+        "email": "joao@email.com",
+        "telefone": "(31) 99999-9999"
+      },
+      "categoria": "Evento"
+    },
+    {
+      "id": 2,
+      "titulo": "Venda de bicicleta",
+      "descricao": "Bicicleta aro 29, pouco usada. Preço R$ 800,00.",
+      "autor": {
+        "id": 2,
+        "nome": "Maria Souza",
+        "email": "maria@email.com",
+        "telefone": "(31) 98888-8888"
+      },
+      "categoria": "Venda"
+    },
+    {
+      "titulo": "Teste do Teste",
+      "descricao": "Teste editar",
+      "autor": {
+        "id": 3,
+        "nome": "Gustavo",
+        "email": "gustavo@email.com",
+        "telefone": ""
+      },
+      "categoria": "Evento",
+      "id": 3
+    },
+    {
+      "titulo": "Testeiiii",
+      "descricao": "ola",
+      "autor": {
+        "id": 4,
+        "nome": "Teste",
+        "email": "Teste@teste.com",
+        "telefone": "(55) 55555-55555"
+      },
+      "categoria": "Outros",
+      "id": 4
+    }
+  ],
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "João Silva",
+      "email": "joao@email.com",
+      "senha": "123456",
+      "telefone": "(31) 99999-9999"
+    },
+    {
+      "id": 2,
+      "nome": "Maria Souza",
+      "email": "maria@email.com",
+      "senha": "123456",
+      "telefone": "(31) 98888-8888"
+    },
+    {
+      "nome": "Gustavo",
+      "email": "gustavo@email.com",
+      "senha": "1212",
+      "telefone": "(31) 977777777",
+      "id": 3
+    },
+    {
+      "nome": "Teste",
+      "email": "Teste@teste.com",
+      "senha": "1212",
+      "telefone": "(55) 55555-55555",
+      "id": 4
+    }
+  ]
+}

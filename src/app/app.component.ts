@@ -6,5 +6,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'mural-de-recados';
+  title = '2806-Mural de Recados';
+
+  constructor() { }
+
+
 }

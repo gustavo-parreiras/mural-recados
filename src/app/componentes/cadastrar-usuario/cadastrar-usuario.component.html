@@ -1,0 +1,44 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>Crie sua conta</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <label class="field">
+        <div class="label">Nome</div>
+        <input formControlName="nome" id="nome" />
+        <span *ngIf="getErroNome()" class="erro_texto"><small>{{ getErroNome() }}</small></span>
+      </label>
+
+      <label class="field">
+        <div class="label">Email</div>
+        <input type="email" id="email" formControlName="email" />
+        <span *ngIf="getErroEmail()" class="erro_texto"><small>{{ getErroEmail() }}</small></span>
+      </label>
+
+      <label class="field">
+        <div class="label">Senha</div>
+        <input type="password" formControlName="senha" />
+        <span *ngIf="getErroSenha()" class="erro_texto"><small>{{ getErroSenha() }}</small></span>
+      </label>
+
+      <label class="field">
+        <div class="label">Confirme a senha</div>
+        <input type="password" formControlName="confirmaSenha" />
+        <span *ngIf="getErroConfirmaSenha()" class="erro_texto"><small>{{ getErroConfirmaSenha() }}</small></span>
+      </label>
+
+      <label class="field">
+        <div class="label">Telefone (opcional)</div>
+        <input formControlName="telefone" appTelefoneMask/>
+      </label>
+
+      <button class="btn-primary full" type="submit" [disabled]="form.invalid || loading" >
+        {{ loading ? 'Criando...' : 'Criar Conta' }}
+      </button>
+
+      <div class="signup-link">
+        Já tem conta? <a [routerLink]="['/login']">Entrar</a>
+      </div>
+    </form>
+  </div>
+</div>
