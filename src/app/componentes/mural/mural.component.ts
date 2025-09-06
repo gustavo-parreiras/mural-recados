@@ -1,11 +1,9 @@
 import { Autor } from 'src/app/interface/Autor';
 import { Component, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { Categoria } from 'src/app/interface/enuns/categoria';
 import { Item } from 'src/app/interface/Item';
 import { Usuario } from 'src/app/interface/Usuario';
 import { AuthService } from 'src/app/service/auth-service.service';
 import { ItemService } from 'src/app/service/item.service';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-mural',
@@ -22,12 +20,10 @@ export class MuralComponent implements OnInit, OnChanges {
 
    usuarioLogado: Usuario | null = null;
 
-   categoriaSelecionada: string = '';
    campoBusca: string = '';
 
    hasUsuarioLogado: boolean = false;
 
-   categoria = Categoria;
    itens: Item[] = [];
    itensFiltrados: Item[] = [];
   labels = ['🎉 Evento', '💰 Venda', '📌 Outros'];

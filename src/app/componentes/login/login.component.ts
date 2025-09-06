@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth-service.service';
-import { Usuario } from 'src/app/interface/Usuario';
 
 @Component({
   selector: 'app-login',
@@ -14,10 +13,6 @@ export class LoginComponent {
   hasError = false;
   mensagemErro = '';
   entrarGoogle = false;
-
-
-  profile: any;
-  usuario: Usuario | null = null;
 
   constructor(private fb: FormBuilder, private auth: AuthService, private router: Router) {}
 
